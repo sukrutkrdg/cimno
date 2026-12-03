@@ -109,6 +109,44 @@ class OctoberBatchFixesTest extends TestCase
         $this->assertSame(15, $student->billing_day);
     }
 
+    public function test_student_school_can_be_saved_on_registration_and_updated(): void
+    {
+        $admin = $this->makeAdmin();
+        $branch = Branch::create(['name' => 'Test Branş', 'slug' => 'test-brans-okul', 'age_range' => '4-12', 'is_active' => true]);
+        $group = Group::create(['branch_id' => $branch->id, 'name' => 'Grup', 'capacity' => 10, 'is_active' => true]);
+        $package = Package::create(['name' => 'Paket', 'price' => 100, 'lessons_count' => 8, 'is_active' => true, 'show_on_site' => true]);
+
+        $this->withSession(['admin_user_id' => $admin->id])
+            ->post('/panel/ogrenciler', [
+                'full_name' => 'Okullu Öğrenci',
+                'gender' => 'Belirtilmedi',
+                'branch_id' => $branch->id,
+                'group_id' => $group->id,
+                'package_id' => $package->id,
+                'parent_name' => 'Veli',
+                'parent_phone' => '5330000021',
+                'school' => 'Atatürk İlkokulu',
+            ])->assertRedirect();
+
+        $student = Student::where('full_name', 'Okullu Öğrenci')->firstOrFail();
+        $this->assertSame('Atatürk İlkokulu', $student->school);
+
+        $this->withSession(['admin_user_id' => $admin->id])
+            ->post(route('admin.students.update', $student), [
+                'full_name' => 'Okullu Öğrenci',
+                'parent_name' => 'Veli',
+                'parent_phone' => '5330000021',
+                'school' => 'Cumhuriyet Ortaokulu',
+            ])->assertRedirect();
+
+        $this->assertSame('Cumhuriyet Ortaokulu', $student->fresh()->school);
+
+        $this->withSession(['admin_user_id' => $admin->id])
+            ->get(route('admin.index', ['tab' => 'ogrenciler']))
+            ->assertOk()
+            ->assertSee('Cumhuriyet Ortaokulu');
+    }
+
     public function test_monthly_invoice_generation_uses_each_students_billing_day(): void
     {
         $admin = $this->makeAdmin();

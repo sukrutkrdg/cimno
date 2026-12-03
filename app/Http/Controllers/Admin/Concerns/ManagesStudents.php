@@ -38,6 +38,7 @@ trait ManagesStudents
             'medical_report_expires_at' => 'nullable|date',
             'license_no' => 'nullable|string|max:60',
             'uniform_size' => 'nullable|string|max:40',
+            'school' => 'nullable|string|max:150',
             'registration_date' => 'nullable|date',
             'billing_day' => 'nullable|integer|min:1|max:28',
             'initial_payment_amount' => 'nullable|numeric|min:0',
@@ -61,6 +62,7 @@ trait ManagesStudents
             $student = Student::create([
                 'full_name' => $validated['full_name'],
                 'birth_date' => $validated['birth_date'] ?? null,
+                'school' => $validated['school'] ?? null,
                 'gender' => $validated['gender'],
                 'branch_id' => $validated['branch_id'],
                 'group_id' => $validated['group_id'],
@@ -176,6 +178,7 @@ trait ManagesStudents
             'status' => 'nullable|in:active,frozen,left,waiting_list',
             'parent_phone' => ['nullable', 'string', new ValidPhoneNumber],
             'secondary_parent_phone' => ['nullable', 'string', new ValidPhoneNumber],
+            'school' => 'nullable|string|max:150',
             'registration_date' => 'nullable|date',
             'billing_day' => 'nullable|integer|min:1|max:28',
         ]);
@@ -190,6 +193,7 @@ trait ManagesStudents
         $student->update([
             'full_name' => $request->input('full_name', $student->full_name),
             'birth_date' => $request->input('birth_date') ?: $student->birth_date,
+            'school' => $request->has('school') ? ($request->input('school') ?: null) : $student->school,
             'gender' => $request->input('gender', $student->gender),
             'branch_id' => $request->input('branch_id') ?: $student->branch_id,
             'group_id' => $request->input('group_id') ?: null,

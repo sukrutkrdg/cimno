@@ -166,6 +166,10 @@
                                     <input type="date" name="birth_date" value="2019-06-15" class="w-full border rounded-xl px-3 py-2">
                                 </div>
                             </div>
+                            <div>
+                                <label class="font-bold block mb-1">Okulu</label>
+                                <input type="text" name="school" maxlength="150" placeholder="Ör: Atatürk İlkokulu" class="w-full border rounded-xl px-3 py-2">
+                            </div>
                             <div class="grid grid-cols-2 gap-2.5">
                                 <div>
                                     <label class="font-bold block mb-1">Cinsiyet</label>
@@ -328,6 +332,9 @@
                                         <td class="p-2.5">
                                             <div class="font-extrabold text-slate-900">{{ $st->full_name }}</div>
                                             <div class="text-[11px] text-slate-500">Telafi: {{ $st->makeup_credits }} · Lisans: {{ $st->license_no ?? '-' }} · Kayıt: {{ $st->registration_date?->format('d.m.Y') ?? '-' }}</div>
+                                            @if($st->school)
+                                                <div class="text-[11px] text-slate-500">🏫 {{ $st->school }}</div>
+                                            @endif
                                         </td>
                                         <td class="p-2.5">
                                             <div class="font-bold text-indigo-700">{{ $st->group?->name }}</div>
@@ -442,6 +449,10 @@
                                                     <div>
                                                         <label class="font-bold block mb-0.5">İkinci Veli Telefon (Opsiyonel)</label>
                                                         <input type="text" name="secondary_parent_phone" value="{{ $st->secondary_parent_phone }}" class="w-full border rounded-lg px-2.5 py-1.5 bg-white font-mono">
+                                                    </div>
+                                                    <div>
+                                                        <label class="font-bold block mb-0.5">Okulu</label>
+                                                        <input type="text" name="school" value="{{ $st->school }}" maxlength="150" class="w-full border rounded-lg px-2.5 py-1.5 bg-white">
                                                     </div>
                                                     <div>
                                                         <label class="font-bold block mb-0.5">Beden / Lisans</label>
